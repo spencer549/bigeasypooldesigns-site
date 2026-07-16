@@ -76,14 +76,18 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 /* ===== homepage: video hero ===== */
 .a-hero{position:relative;min-height:94vh;display:flex;align-items:flex-end;background:url('https://www.bigeasypooldesigns.com/wp-content/uploads/2023/12/pool-with-view.jpg') center/cover;overflow:hidden;}
 .a-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;}
-.a-hero::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,32,42,.62),rgba(7,32,42,0) 24%),linear-gradient(200deg,rgba(11,46,59,.12) 30%,rgba(11,46,59,.74) 78%,rgba(7,32,42,.94) 100%);}
-.a-hero-inner{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:150px 32px 150px;}
-.a-hero h1{font-size:clamp(48px,7vw,96px);color:#fff;max-width:12ch;margin:22px 0 26px;}
+.a-hero::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,32,42,.62),rgba(7,32,42,.14) 26%),linear-gradient(100deg,rgba(7,32,42,.84) 0%,rgba(7,32,42,.58) 40%,rgba(11,46,59,.26) 66%,rgba(7,32,42,.45) 100%);}
+.a-hero-inner{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:150px 32px 140px;display:grid;grid-template-columns:1.22fr .78fr;gap:64px;align-items:center;}
+.a-hero h1{font-size:clamp(40px,5vw,68px);color:#fff;max-width:14ch;margin:22px 0 26px;}
 .a-hero h1 em{font-style:italic;font-weight:500;color:var(--brass-light);}
-.a-hero-inner>p{color:var(--foam);font-size:20px;max-width:52ch;margin-bottom:38px;}
+.a-hero-copy>p{color:var(--foam);font-size:20px;max-width:52ch;margin-bottom:38px;text-shadow:0 1px 14px rgba(7,32,42,.55);}
 .a-hero-ctas{display:flex;flex-wrap:wrap;gap:16px;align-items:center;}
-.a-hero-ctas .a-call{color:#fff;font-weight:700;font-size:17px;margin-left:10px;}
-.a-hero-ctas .a-call span{display:block;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);}
+.a-heroform{background:rgba(255,255,255,.97);padding:32px 30px 28px;border-top:3px solid var(--brass);box-shadow:0 30px 70px rgba(7,32,42,.45);}
+.a-heroform h3{font-size:23px;margin-bottom:4px;}
+.a-heroform .a-formsub{font-size:13.5px;color:var(--muted);margin-bottom:18px;}
+.a-heroform input{width:100%;padding:13px 15px;margin-bottom:12px;border:1px solid var(--line);background:#FBFDFD;font-size:14.5px;font-family:inherit;}
+.a-heroform .btn{width:100%;padding:15px;}
+.a-heroform .a-formfine{font-size:12px;color:var(--muted);margin-top:12px;text-align:center;letter-spacing:.04em;}
 .a-trust{position:absolute;left:0;right:0;bottom:0;z-index:3;background:rgba(7,32,42,.78);backdrop-filter:blur(8px);border-top:1px solid rgba(201,155,95,.35);}
 .a-trust ul{max-width:1240px;margin:0 auto;padding:0 32px;display:flex;}
 .a-trust li{flex:1;padding:19px 22px;color:var(--foam);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border-left:1px solid rgba(255,255,255,.14);text-align:center;}
@@ -126,6 +130,12 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 .a-col{border-top:1px solid var(--brass);padding-top:26px;}
 .a-col h3{font-size:24px;color:#fff;margin-bottom:12px;}
 .a-col p{color:#A9C2CB;font-size:16px;}
+.a-why{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;max-width:1240px;margin:80px auto 0;padding:0 32px;}
+.a-why .a-photo{position:relative;}
+.a-why .a-photo img{width:100%;height:430px;object-fit:cover;position:relative;z-index:2;}
+.a-why .a-photo::after{content:'';position:absolute;top:22px;left:-22px;right:22px;bottom:-22px;border:1px solid var(--brass);z-index:1;}
+.a-why h3{font-size:30px;color:#fff;margin:14px 0 20px;}
+.a-why .checklist li{color:var(--foam);font-size:16px;margin-bottom:14px;}
 
 /* ===== homepage: process ===== */
 .a-process{padding:104px 0 96px;background:#fff;}
@@ -136,13 +146,24 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 .a-step h3{font-size:22px;margin-bottom:10px;}
 .a-step p{font-size:15px;color:var(--muted);}
 
-/* ===== homepage: pool type list ===== */
-.a-types{padding:96px 0;background:#fff;}
-.a-typelist{display:flex;flex-wrap:wrap;justify-content:center;max-width:1000px;margin:0 auto;padding:0 32px;}
-.a-typelist a{font-family:'Fraunces',serif;font-size:clamp(24px,3vw,36px);font-weight:500;color:var(--ink);padding:10px 26px;position:relative;transition:color .2s;}
-.a-typelist a::after{content:'\00B7';color:var(--brass);position:absolute;right:-7px;}
-.a-typelist a:last-child::after{content:'';}
-.a-typelist a:hover{color:var(--azure);font-style:italic;}
+/* ===== homepage: pool type photo cards (petrol band) ===== */
+.a-types{padding:104px 0;background:var(--petrol);}
+.a-types .a-sechead h2{color:#fff;}
+.a-types .a-sechead p{color:#A9C2CB;font-size:18px;}
+.a-typegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1240px;margin:0 auto;padding:0 32px;}
+.a-typegrid a{position:relative;display:block;height:330px;overflow:hidden;border:1px solid rgba(255,255,255,.16);transition:border-color .2s,transform .2s;}
+.a-typegrid a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.a-typegrid a::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,32,42,.16) 34%,rgba(7,32,42,.9) 84%);z-index:1;}
+.a-typegrid a:hover{border-color:var(--brass);transform:translateY(-4px);}
+.a-typegrid a:hover img{transform:scale(1.06);}
+.a-typegrid .a-tnum{position:absolute;top:16px;left:20px;z-index:2;font-family:'Fraunces',serif;font-style:italic;color:var(--brass-light);font-size:16px;text-shadow:0 1px 8px rgba(7,32,42,.8);}
+.a-tinner{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 22px 20px;}
+.a-tinner h3{color:#fff;font-size:23px;margin-bottom:6px;}
+.a-tinner p{color:#C9DBE1;font-size:13.5px;line-height:1.5;padding-right:26px;}
+.a-typegrid .a-tarrow{position:absolute;right:20px;bottom:18px;z-index:2;color:var(--brass);font-size:20px;line-height:1;transition:transform .2s;}
+.a-typegrid a:hover .a-tarrow{transform:translateX(5px);}
+.a-types-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:46px;padding:0 32px;}
+.a-types-ctas .btn-ghost{box-shadow:inset 0 0 0 2px rgba(255,255,255,.85);}
 
 /* ===== homepage: proof (stats + quotes) ===== */
 .a-proof{padding:104px 0;background:var(--foam);}
@@ -171,21 +192,55 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 .a-cities a:hover{border-bottom-color:var(--brass);}
 .a-cities .a-hq{font-family:'Fraunces',serif;font-style:italic;font-size:19px;color:var(--brass);}
 
-/* ===== homepage: action (form) ===== */
-.a-action{position:relative;background:url('https://www.bigeasypooldesigns.com/wp-content/uploads/2023/11/family-pool.jpg') center/cover;padding:110px 0;}
-.a-action::before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(7,32,42,.94) 42%,rgba(7,32,42,.55));}
-.a-action-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 460px;gap:80px;max-width:1240px;margin:0 auto;padding:0 32px;align-items:center;}
-.a-action h2{font-size:clamp(38px,4.4vw,56px);color:#fff;margin:16px 0 20px;}
-.a-action .a-lede{color:#A9C2CB;font-size:18px;max-width:44ch;margin-bottom:26px;}
-.a-action .checklist{margin-bottom:34px;}
-.a-action .checklist li{color:var(--foam);font-size:15px;margin-bottom:11px;}
-.a-action .a-call-big{color:#fff;font-family:'Fraunces',serif;font-size:33px;font-weight:600;}
-.a-action .a-call-big span{display:block;font-family:'Archivo',sans-serif;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:8px;}
-.a-form{background:#fff;padding:42px 38px;}
-.a-form h3{font-size:26px;margin-bottom:6px;}
-.a-form .a-formsub{font-size:14px;color:var(--muted);margin-bottom:24px;}
-.a-form input,.a-form select{width:100%;padding:14px 16px;margin-bottom:14px;border:1px solid var(--line);background:#FBFDFD;font-size:15px;font-family:inherit;}
-.a-form .btn{width:100%;padding:16px;}
+/* ===== homepage: closing CTA banner ===== */
+.a-action{position:relative;background:url('https://www.bigeasypooldesigns.com/wp-content/uploads/2023/11/family-pool.jpg') center/cover;padding:130px 0;}
+.a-action::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(7,32,42,.9),rgba(7,32,42,.84));}
+.a-action-cta{position:relative;z-index:2;max-width:860px;margin:0 auto;text-align:center;padding:0 32px;}
+.a-action-cta h2{color:#fff;font-size:clamp(38px,4.4vw,56px);margin:16px 0 20px;}
+.a-action-cta .a-lede{color:#A9C2CB;font-size:18px;max-width:52ch;margin:0 auto 40px;}
+.a-action-cta .a-ctas{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;}
+.a-action-cta .btn{padding:20px 44px;font-size:15px;letter-spacing:.16em;}
+.a-action-cta .btn-primary{box-shadow:0 16px 38px rgba(201,155,95,.38);}
+.a-action-cta .btn-ghost{box-shadow:inset 0 0 0 2px rgba(255,255,255,.85);}
+
+/* ===== homepage: FAQ ===== */
+.a-faq{padding:104px 0;background:var(--foam);}
+.a-faq-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;max-width:1240px;margin:0 auto;padding:0 32px;align-items:start;}
+.a-faq-head{margin-bottom:22px;}
+.a-faq-head h2{font-size:clamp(32px,3.8vw,46px);margin-top:14px;}
+.a-faq details{border-bottom:1px solid var(--line);padding:20px 0;}
+.a-faq summary{cursor:pointer;font-family:'Fraunces',serif;font-size:20px;font-weight:600;color:var(--petrol);list-style:none;position:relative;padding-right:38px;}
+.a-faq summary::-webkit-details-marker{display:none;}
+.a-faq summary::after{content:'+';position:absolute;right:4px;top:50%;transform:translateY(-50%);font-family:'Fraunces',serif;font-style:italic;font-size:26px;color:var(--brass);}
+.a-faq details[open] summary::after{content:'\2212';}
+.a-faq details p{margin-top:12px;color:var(--muted);font-size:15.5px;max-width:60ch;}
+.a-faq .a-photo{position:sticky;top:100px;}
+.a-faq .a-photo img{width:100%;height:520px;object-fit:cover;position:relative;z-index:2;}
+.a-faq .a-photo::after{content:'';position:absolute;top:22px;left:22px;right:-22px;bottom:-22px;border:1px solid var(--brass);z-index:1;}
+
+/* ===== homepage: blog cards ===== */
+.a-blog{padding:104px 0;background:#fff;}
+.a-bloggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;max-width:1240px;margin:0 auto;padding:0 32px;}
+.a-bcard{display:block;border:1px solid var(--line);background:#fff;transition:border-color .2s,transform .2s;}
+.a-bcard:hover{border-color:var(--brass);transform:translateY(-3px);}
+.a-bcard img{width:100%;height:220px;object-fit:cover;}
+.a-binner{padding:22px 22px 26px;}
+.a-bdate{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);font-weight:600;}
+.a-bcard h3{font-size:21px;margin:10px 0;}
+.a-bcard p{font-size:14.5px;color:var(--muted);}
+.a-morewrap{text-align:center;margin-top:46px;}
+
+/* ===== blog index ===== */
+.a-blogindex{padding:80px 0 96px;}
+.a-pagination{margin-top:44px;text-align:center;}
+.a-pagination .nav-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.a-pagination .page-numbers{padding:10px 16px;border:1px solid var(--line);font-weight:700;font-size:14px;color:var(--petrol);}
+.a-pagination .page-numbers.current{background:var(--petrol);color:#fff;border-color:var(--petrol);}
+.a-pagination .page-numbers:hover{border-color:var(--brass);}
+
+/* ===== homepage: instagram ===== */
+.a-ig{padding:96px 0 110px;background:var(--foam);}
+.a-ig-wrap{max-width:1240px;margin:0 auto;padding:0 32px;min-height:320px;}
 
 /* ===== inner-page hero ===== */
 .hero--plain{position:relative;padding:74px 0 66px;background:var(--petrol);color:#fff;overflow:hidden;}
@@ -201,6 +256,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 .hero--plain h1{font-size:clamp(38px,4.6vw,58px);margin-bottom:14px;max-width:20ch;}
 .hero-sub{font-size:17px;color:#C9DBE1;max-width:640px;margin-bottom:26px;}
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+.post-meta{display:inline-flex;align-items:center;gap:8px;color:#A9C2CB;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;margin-top:14px;}
+.post-meta i{color:var(--brass);}
+.hero--plain .a-eyebrow{margin-bottom:10px;}
+.rail-list i{color:var(--brass);font-size:11px;margin-right:4px;}
 .hero-actions .btn-call{box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);color:#fff;}
 .hero-actions .btn-call:hover{background:rgba(255,255,255,.12);}
 
@@ -219,6 +278,17 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 .entry.prose ul li{padding-left:24px;position:relative;margin-bottom:8px;}
 .entry.prose ul li::before{content:'\00B7';color:var(--brass);font-weight:900;font-size:26px;line-height:1;position:absolute;left:4px;top:0;}
 .entry.prose a{color:var(--azure);border-bottom:1px solid rgba(17,121,168,.35);}
+.entry.prose figure{float:right;width:min(48%,430px);margin:6px 0 22px 30px;}
+.entry.prose figure img{width:100%;height:auto;display:block;}
+.entry.prose figcaption{padding-top:10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+.entry.prose::after{content:'';display:table;clear:both;}
+.entry.prose figure.post-feat{float:none;width:100%;margin:0 0 30px;}
+.entry.prose .alignright{float:right;margin:6px 0 20px 28px;max-width:min(48%,450px);height:auto;}
+.entry.prose .alignleft{float:left;margin:6px 28px 20px 0;max-width:min(48%,450px);height:auto;}
+.entry.prose .aligncenter{display:block;float:none;margin:24px auto;max-width:100%;height:auto;}
+.entry.prose table{width:100%;border-collapse:collapse;margin:22px 0;font-size:15px;}
+.entry.prose th,.entry.prose td{border:1px solid var(--line);padding:10px 14px;text-align:left;}
+.entry.prose th{background:var(--foam);font-family:'Archivo',sans-serif;font-weight:700;}
 
 /* ===== two-col + rail ===== */
 .two-col{display:grid;grid-template-columns:1fr 320px;gap:50px;align-items:start;max-width:1240px;margin:0 auto;}
@@ -277,10 +347,12 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 .area-card:hover{border-color:var(--brass);}
 .area-card h4,.area-card a{font-size:14px;color:#fff;font-weight:600;}
 
-/* ===== final cta band ===== */
-.cta-band{background:var(--petrol-deep);color:#fff;text-align:center;padding:76px 32px;}
+/* ===== final cta band (photo + overlay so it separates from the footer) ===== */
+.cta-band{position:relative;background:url('https://www.bigeasypooldesigns.com/wp-content/uploads/2023/11/family-pool.jpg') center/cover;color:#fff;text-align:center;padding:100px 32px;border-bottom:3px solid var(--brass);overflow:hidden;}
+.cta-band::before{content:'';position:absolute;inset:0;background:rgba(11,46,59,.88);}
+.cta-band .container{position:relative;z-index:2;}
 .cta-band h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:24px;color:#fff;}
-.cta-band .btn-ghost{margin-left:12px;}
+.cta-band .btn-ghost{margin-left:12px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85);}
 
 /* ===== contact form card ===== */
 .form-card{background:var(--foam);border-top:2px solid var(--brass);padding:28px 26px;}
@@ -309,6 +381,43 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 .footer-legal a{color:#A9C2CB;}
 .footer-legal a:hover{color:var(--brass);}
 
+/* ===== inner pages: content + aside image (sister-site content-bleed) ===== */
+.content-bleed{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:64px;max-width:1240px;margin:0 auto;align-items:start;}
+.content-bleed .entry{max-width:none;margin:0;}
+.content-aside{position:sticky;top:96px;}
+.content-aside .a-photo{position:relative;}
+.content-aside .a-photo img{width:100%;height:520px;object-fit:cover;position:relative;z-index:2;}
+.content-aside .a-photo::after{content:'';position:absolute;top:18px;left:18px;right:-18px;bottom:-18px;border:1px solid var(--brass);z-index:1;}
+
+/* ===== inner pages: contractor-stack sections ===== */
+.trust-strip{background:var(--petrol-deep);}
+.trust-strip ul{max-width:1240px;margin:0 auto;padding:14px 32px;display:flex;gap:34px;flex-wrap:wrap;justify-content:center;}
+.trust-strip li{color:var(--foam);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;display:flex;gap:8px;align-items:center;}
+.trust-strip i{color:var(--brass);}
+.inner-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:44px;}
+.inner-dark{background:var(--petrol);}
+.inner-dark-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;max-width:1240px;margin:0 auto;padding:76px 32px;}
+.inner-dark-grid h2{color:#fff;font-size:clamp(30px,3.4vw,42px);margin:14px 0 16px;}
+.inner-dark-grid .lead{color:#A9C2CB;margin-bottom:22px;}
+.inner-dark-grid .checklist li{color:var(--foam);font-size:15.5px;}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.stat-cell{border:1px solid rgba(255,255,255,.16);padding:26px 18px;text-align:center;}
+.stat-cell b{font-family:'Fraunces',serif;font-size:38px;font-weight:600;color:var(--brass);display:block;line-height:1.1;margin-bottom:6px;}
+.stat-cell span{font-size:12px;color:#A9C2CB;text-transform:uppercase;letter-spacing:.08em;}
+.city-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;max-width:1240px;margin:2.2rem auto 0;}
+.city-card{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;padding:15px 18px;font-weight:600;color:var(--petrol);font-size:14.5px;transition:border-color .2s;}
+.city-card:hover{border-color:var(--brass);}
+.city-card i{color:var(--brass);}
+.city-card .arr{margin-left:auto;color:var(--brass);}
+.chip-band{background:var(--petrol);padding:76px 0;}
+.chip-band .section-head h2{color:#fff;}
+.chip-band .city-card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16);color:#fff;}
+.chip-band .city-card:hover{border-color:var(--brass);}
+.a-bloggrid--four{grid-template-columns:repeat(4,1fr);}
+.a-bloggrid--four .a-bcard img{height:170px;}
+@media(max-width:980px){.a-bloggrid--four{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.a-bloggrid--four{grid-template-columns:1fr;}}
+
 /* ===== mobile call bar ===== */
 .mobile-callbar{display:none;}
 
@@ -325,18 +434,30 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 	.nav-toggle{display:block;color:var(--petrol);}
 	.header-phone span{display:none;}
 	.header-quote{display:none;}
-	.a-hero-inner{padding:120px 20px 170px;}
+	.a-hero-inner{padding:120px 20px 180px;grid-template-columns:1fr;gap:44px;}
 	.a-trust ul{flex-wrap:wrap;padding:0 20px;}
 	.a-trust li{flex:1 1 45%;border-left:0;padding:11px;}
-	.a-row,.a-quotes-big,.a-action-grid{grid-template-columns:1fr;gap:40px;}
+	.a-row,.a-quotes-big{grid-template-columns:1fr;gap:40px;}
 	.a-row.a-flip .a-photo{order:0;}
 	.a-row .a-photo img{height:320px;}
 	.a-cols{grid-template-columns:1fr;gap:34px;}
+	.a-why{grid-template-columns:1fr;gap:48px;}
+	.a-why .a-photo{order:2;}
+	.a-typegrid{grid-template-columns:1fr 1fr;}
+	.a-typegrid a{height:280px;}
+	.a-faq-grid{grid-template-columns:1fr;gap:48px;}
+	.a-faq .a-photo{position:relative;top:0;}
+	.a-faq .a-photo img{height:360px;}
+	.a-bloggrid{grid-template-columns:1fr;}
 	.a-quotes-sm{grid-template-columns:1fr 1fr;}
 	.a-steps{grid-template-columns:1fr 1fr;gap:34px;}
 	.a-stats{gap:44px;}
 	.two-col{grid-template-columns:1fr;}
 	.rail{position:static;}
+	.inner-dark-grid{grid-template-columns:1fr;gap:44px;}
+	.content-bleed{grid-template-columns:1fr;gap:40px;}
+	.content-aside{position:static;}
+	.content-aside .a-photo img{height:340px;}
 	.services-grid{grid-template-columns:repeat(2,1fr);}
 	.testi-row{grid-template-columns:1fr;}
 	.footer-grid{grid-template-columns:1fr 1fr;}
@@ -346,8 +467,12 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 	body{padding-bottom:52px;}
 }
 @media(max-width:600px){
-	.container,.a-hero-inner,.a-sechead,.a-cols,.a-quotes-big,.a-quotes-sm,.a-stats,.a-action-grid,.a-cities,.a-typelist,.a-row{padding-left:20px;padding-right:20px;}
+	.container,.a-hero-inner,.a-sechead,.a-cols,.a-why,.a-quotes-big,.a-quotes-sm,.a-stats,.a-action-cta,.a-cities,.a-typegrid,.a-types-ctas,.a-faq-grid,.a-bloggrid,.a-row{padding-left:20px;padding-right:20px;}
+	.a-typegrid{grid-template-columns:1fr;}
+	.a-typegrid a{height:250px;}
 	.a-strip{padding-left:20px;padding-right:20px;}
+	.entry.prose figure{float:none;width:100%;margin:24px 0;}
+	.entry.prose .alignright,.entry.prose .alignleft{float:none;margin:20px 0;max-width:100%;}
 	.a-frame{flex:0 0 300px;}
 	.a-frame img{width:300px;height:220px;}
 	.a-quotes-sm{grid-template-columns:1fr;}
