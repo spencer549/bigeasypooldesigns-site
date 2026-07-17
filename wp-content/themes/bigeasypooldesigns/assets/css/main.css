@@ -482,3 +482,84 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 	.a-hero h1{font-size:44px;}
 	.hero--plain h1{font-size:34px;}
 }
+
+/* ===== About + Testimonials: "Editorial Story" (direction A, 2026-07-17) ===== */
+.ed-lede{font-size:19px;color:var(--muted);max-width:52ch;margin-bottom:32px;}
+.ed-cred{font-size:13.5px;letter-spacing:.06em;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;max-width:52ch;}
+.ed-cred strong{color:var(--petrol);}
+.ed-spread{padding:96px 0 80px;}
+.ed-cols{columns:2;column-gap:64px;column-rule:1px solid var(--line);max-width:1080px;margin:0 auto;}
+.ed-cols p{margin-bottom:22px;break-inside:avoid;color:#2A3B43;}
+.ed-cols p:first-child::first-letter{font-family:'Fraunces',serif;font-size:74px;line-height:.8;float:left;padding:8px 12px 0 0;color:var(--brass);}
+.ed-steps{padding:0 0 96px;}
+.ed-steps .container{max-width:1080px;}
+.ed-steps h2{font-size:clamp(28px,3vw,40px);color:var(--petrol);margin:6px 0 32px;}
+.ed-step{display:grid;grid-template-columns:140px 1fr;gap:36px;padding:34px 0;border-top:1px solid var(--line);align-items:start;}
+.ed-step:last-child{border-bottom:1px solid var(--line);}
+.ed-step .num{font-family:'Fraunces',serif;font-size:64px;line-height:1;color:var(--brass);}
+.ed-step h3{font-size:23px;color:var(--petrol);margin-bottom:8px;}
+.ed-step p{color:var(--muted);max-width:64ch;}
+.ed-statband{background:var(--petrol);color:#fff;padding:78px 0;}
+.ed-statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;text-align:center;}
+.ed-statrow strong{display:block;font-family:'Fraunces',serif;font-size:clamp(52px,6vw,84px);line-height:1;color:var(--brass-light);}
+.ed-statrow span{display:inline-block;margin-top:12px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#A9C2CB;border-top:1px solid rgba(201,155,95,.45);padding-top:12px;}
+.ed-pull{background:var(--foam);padding:100px 0;}
+.ed-pull-inner{max-width:900px;margin:0 auto;text-align:center;padding:0 32px;}
+.ed-pull-mark{font-family:'Fraunces',serif;font-size:150px;line-height:.4;color:var(--brass);opacity:.4;display:block;margin-bottom:26px;}
+.ed-pull blockquote{font-family:'Fraunces',serif;font-size:clamp(24px,2.8vw,36px);line-height:1.35;color:var(--petrol);}
+.ed-pull-who{margin-top:28px;font-weight:700;color:var(--petrol);}
+.ed-pull-who .stars{display:block;margin-bottom:6px;color:var(--brass);letter-spacing:3px;}
+.ed-pull-link{display:inline-block;margin-top:18px;font-size:13.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--azure);border-bottom:2px solid var(--brass);padding-bottom:3px;}
+.ed-pull-link:hover{color:var(--petrol);}
+.tq-feature{padding:96px 0 60px;}
+.tq-feature-inner{max-width:980px;margin:0 auto;display:grid;grid-template-columns:200px 1fr;gap:56px;align-items:center;padding:0 32px;}
+.tq-feature-inner>img{width:200px;height:200px;object-fit:cover;border-radius:50%;border:3px solid var(--brass);padding:6px;}
+.tq-feature blockquote{font-family:'Fraunces',serif;font-size:clamp(20px,2.2vw,28px);line-height:1.45;color:var(--petrol);}
+.tq-who{margin-top:20px;font-weight:700;color:var(--petrol);}
+.tq-who .stars{color:var(--brass);letter-spacing:3px;font-size:14px;}
+.tq-list .container{max-width:1080px;padding-bottom:100px;}
+.tq-item{display:grid;grid-template-columns:96px 1fr;gap:36px;padding:44px 0;border-top:1px solid var(--line);}
+.tq-item>img{width:84px;height:84px;object-fit:cover;border-radius:50%;}
+.tq-item blockquote{font-size:18.5px;line-height:1.65;color:#2A3B43;}
+@media (max-width:900px){
+	.ed-cols{columns:1;}
+	.ed-step{grid-template-columns:70px 1fr;gap:20px;}
+	.ed-statrow{grid-template-columns:1fr;gap:36px;}
+	.tq-feature-inner{grid-template-columns:1fr;justify-items:center;text-align:center;}
+	.tq-item{grid-template-columns:1fr;gap:16px;}
+}
+
+/* ===== Contact: "Editorial Story" (direction A, 2026-07-17) ===== */
+.cf-split{display:grid;grid-template-columns:1.05fr .95fr;}
+.cf-copy{background:var(--foam);display:flex;flex-direction:column;justify-content:center;padding:80px 64px 80px max(64px,calc((100vw - 1240px)/2 + 32px));}
+.cf-copy h2{font-size:clamp(28px,3vw,40px);color:var(--petrol);margin:8px 0 18px;}
+.cf-copy .ed-lede{margin-bottom:26px;}
+.cf-copy .ed-lede p{font-size:18.5px;color:var(--muted);max-width:52ch;}
+.cf-checklist{margin-bottom:28px;}
+.cf-checklist li{padding:7px 0;font-size:16px;color:var(--petrol);font-weight:500;}
+.cf-checklist li::before{content:'\2713';color:var(--brass);font-weight:700;margin-right:12px;}
+.cf-copy .ed-cred a{color:var(--petrol);}
+.cf-copy .ed-cred a:hover{color:var(--azure);}
+.cf-copy .ed-cred i{color:var(--brass);}
+.cf-formside{background:var(--petrol);display:flex;align-items:center;justify-content:center;padding:70px 48px;}
+.cf-form{width:100%;max-width:440px;background:var(--petrol-deep);border-top:3px solid var(--brass);padding:40px 36px;box-shadow:0 24px 56px rgba(0,0,0,.4);}
+.cf-form h3{font-family:'Fraunces',serif;font-size:24px;color:#fff;margin-bottom:8px;}
+.cf-form>p{font-size:14px;color:#A9C2CB;margin-bottom:24px;}
+.cf-form input,.cf-form select{width:100%;padding:14px 16px;margin-bottom:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-family:inherit;font-size:15px;}
+.cf-form input::placeholder{color:#8FA9B3;}
+.cf-form select{color:#8FA9B3;}
+.cf-form select option{color:var(--ink);background:#fff;}
+.cf-steps{padding-top:90px;}
+.cf-facts{background:var(--petrol);color:#fff;padding:70px 0;}
+.cf-factrow{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;text-align:center;}
+.cf-factrow strong{display:block;font-family:'Fraunces',serif;font-size:clamp(24px,2.4vw,32px);font-weight:600;line-height:1.25;color:var(--brass-light);margin-bottom:10px;}
+.cf-factrow strong a{color:var(--brass-light);}
+.cf-factrow strong a:hover{color:#fff;}
+.cf-factrow span{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#A9C2CB;display:block;margin-bottom:12px;}
+.cf-factrow small{font-size:15px;color:#D7E5EA;display:block;}
+@media (max-width:900px){
+	.cf-split{grid-template-columns:1fr;}
+	.cf-copy{padding:64px 32px;}
+	.cf-formside{padding:48px 24px;}
+	.cf-factrow{grid-template-columns:1fr;gap:36px;}
+}
