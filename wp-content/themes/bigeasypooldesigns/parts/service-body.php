@@ -128,8 +128,12 @@ $bpd_faqs = array(
 		<h2>Across the New Orleans metro</h2>
 	</div>
 	<div class="city-grid" style="padding:0 32px;">
-		<?php foreach ( bpd_city_links() as $bpd_c_slug => $bpd_c_label ) : ?>
-			<a class="city-card" href="<?php echo esc_url( home_url( '/' . $bpd_c_slug . '/' ) ); ?>">
+		<?php
+		foreach ( bpd_city_links() as $bpd_c_slug => $bpd_c_label ) :
+			$bpd_c_mx  = get_page_by_path( $bpd_slug . '/' . $bpd_c_slug );
+			$bpd_c_url = ( $bpd_c_mx && 'publish' === $bpd_c_mx->post_status ) ? get_permalink( $bpd_c_mx ) : home_url( '/' . $bpd_c_slug . '/' );
+			?>
+			<a class="city-card" href="<?php echo esc_url( $bpd_c_url ); ?>">
 				<i class="fa-solid fa-location-dot"></i>
 				<span><?php echo esc_html( $bpd_label . ' in ' . $bpd_c_label ); ?></span>
 				<span class="arr" aria-hidden="true">&#8594;</span>

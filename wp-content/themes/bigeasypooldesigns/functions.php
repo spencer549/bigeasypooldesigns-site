@@ -74,6 +74,94 @@ function bpd_pool_types_map() {
 }
 
 /**
+ * Service card images (homepage service rows; reused by the services-in-city
+ * grids on city + matrix pages). Slug => uploads path via bpd_up().
+ */
+function bpd_service_cards() {
+	return array(
+		'custom-pool-design' => bpd_up( '2023/12/swimming-pool-design.jpg' ),
+		'inground-pool'      => bpd_up( '2022/11/Inground-Pool-Luxurious.jpg' ),
+		'pool-remodel'       => bpd_up( '2022/11/Pool-Renovation-Done.jpg' ),
+		'pool-renovation'    => bpd_up( '2022/11/Pool-renovation-Worker.jpg' ),
+	);
+}
+
+/**
+ * Per-city aside image (sticky photo beside city-page prose; also the city
+ * card on matrix pages). Differs from the city's Pexels hero banner and the
+ * 4 service-card images.
+ */
+function bpd_city_aside_map() {
+	return array(
+		'metairie'     => array( 'img' => bpd_up( '2022/09/Pool-in-a-garden-Big-easy-pool-designs.jpg' ), 'alt' => 'Garden pool by Big Easy Pool Designs, inspiration for Metairie backyards' ),
+		'mandeville'   => array( 'img' => bpd_up( '2023/12/pool-bar.jpg' ), 'alt' => 'Custom pool with swim-up bar seating, inspiration for Mandeville backyards' ),
+		'covington'    => array( 'img' => bpd_up( '2023/10/diving-pool.jpg' ), 'alt' => 'Deep custom pool design, inspiration for Covington backyards' ),
+		'madisonville' => array( 'img' => bpd_up( '2022/10/Swimming-pool-in-spa-resort-Big-Easy-Pool-Design.jpg' ), 'alt' => 'Resort-style pool by Big Easy Pool Designs, inspiration for Madisonville homes' ),
+		'baton-rouge'  => array( 'img' => bpd_up( '2022/08/Architectural-Pool-Designs-in-New-Orleans-By-Big-Easy-Pool-Designs-1024x621.jpg' ), 'alt' => 'Architectural pool design by Big Easy Pool Designs, inspiration for Baton Rouge homes' ),
+		'gretna'       => array( 'img' => bpd_up( '2022/08/Custom-Pool-Design-Home-1024x682.jpg' ), 'alt' => 'Custom pool and patio design, inspiration for Gretna backyards' ),
+		'laplace'      => array( 'img' => bpd_up( '2023/12/jungle-ambiance-pool.jpg' ), 'alt' => 'Lush pool design with tropical planting, inspiration for LaPlace backyards' ),
+		'slidell'      => array( 'img' => bpd_up( '2023/11/family-pool-slide.jpg' ), 'alt' => 'Family pool with slide, inspiration for Slidell backyards' ),
+		'hammond'      => array( 'img' => bpd_up( '2024/01/tropical-theme.jpg' ), 'alt' => 'Tropical style pool design, inspiration for Hammond backyards' ),
+		'kenner'       => array( 'img' => bpd_up( '2023/12/minimalist-pool.jpg' ), 'alt' => 'Clean-lined modern pool design, inspiration for Kenner backyards' ),
+		'st-rose'      => array( 'img' => bpd_up( '2023/12/rustic-pool-design.jpg' ), 'alt' => 'Natural stone pool design, inspiration for St. Rose backyards' ),
+	);
+}
+
+/**
+ * Verified parish per city (single source; also used by matrix pages).
+ */
+function bpd_parish_map() {
+	return array(
+		'metairie'     => 'Jefferson',
+		'mandeville'   => 'St. Tammany',
+		'covington'    => 'St. Tammany',
+		'madisonville' => 'St. Tammany',
+		'slidell'      => 'St. Tammany',
+		'hammond'      => 'Tangipahoa',
+		'baton-rouge'  => 'East Baton Rouge',
+		'gretna'       => 'Jefferson',
+		'kenner'       => 'Jefferson',
+		'laplace'      => 'St. John the Baptist',
+		'st-rose'      => 'St. Charles',
+	);
+}
+
+/**
+ * Matrix (service x city) aside-photo pools, rotated by city index so the
+ * 11 children of each service vary. None of these collide with images the
+ * matrix template already places on the page (city-card aside images, the
+ * 4 service-card photos, the FAQ motif, or the cta-band background).
+ */
+function bpd_matrix_asides() {
+	return array(
+		'custom-pool-design' => array(
+			array( 'img' => bpd_up( '2023/10/pool-shape.jpg' ), 'alt' => 'Custom pool shape designed by Big Easy Pool Designs' ),
+			array( 'img' => bpd_up( '2024/01/square-pool.jpg' ), 'alt' => 'Clean-lined square pool designed by Big Easy Pool Designs' ),
+			array( 'img' => bpd_up( '2022/08/Architectural-Pool-in-New-Orleans-By-Big-Easy-Pool-Designs-1024x680.jpg' ), 'alt' => 'Architectural pool built in New Orleans by Big Easy Pool Designs' ),
+			array( 'img' => bpd_up( '2022/08/Custom-Pool-Design-in-New-Orleans-By-Big-Easy-Pool-Designs-1024x678.jpg' ), 'alt' => 'Custom pool designed and built by Big Easy Pool Designs' ),
+		),
+		'inground-pool'      => array(
+			array( 'img' => bpd_up( '2022/11/Inground-Pool-Home.jpg' ), 'alt' => 'Inground pool behind a Louisiana home by Big Easy Pool Designs' ),
+			array( 'img' => bpd_up( '2023/11/backyard-family-pool.jpg' ), 'alt' => 'Backyard family pool built by Big Easy Pool Designs' ),
+			array( 'img' => bpd_up( '2023/12/pool-with-view.jpg' ), 'alt' => 'Inground pool with an open view by Big Easy Pool Designs' ),
+			array( 'img' => bpd_up( '2024/08/backyard-pool.jpg' ), 'alt' => 'Backyard inground pool by Big Easy Pool Designs' ),
+		),
+		'pool-remodel'       => array(
+			array( 'img' => bpd_up( '2022/10/Pool-Remodel-Deluxe-1024x682.jpg' ), 'alt' => 'Remodeled pool with upgraded finishes by Big Easy Pool Designs' ),
+			array( 'img' => bpd_up( '2024/08/smal-pool-landscaping.jpg' ), 'alt' => 'Small pool with refreshed landscaping by Big Easy Pool Designs' ),
+			array( 'img' => bpd_up( '2023/12/pool-fountain.jpg' ), 'alt' => 'Pool remodel with a new fountain feature by Big Easy Pool Designs' ),
+			array( 'img' => bpd_up( '2023/12/mediterranean-inspired-pool.jpg' ), 'alt' => 'Mediterranean style pool remodel by Big Easy Pool Designs' ),
+		),
+		'pool-renovation'    => array(
+			array( 'img' => bpd_up( '2024/12/gunitepool-under-construction.jpg' ), 'alt' => 'Gunite pool shell during renovation work by Big Easy Pool Designs' ),
+			array( 'img' => bpd_up( '2022/10/Pool-Remodel-Service-1024x682.jpg' ), 'alt' => 'Pool renovation work by Big Easy Pool Designs' ),
+			array( 'img' => bpd_up( '2024/01/small-pool.jpg' ), 'alt' => 'Renovated small pool ready to swim by Big Easy Pool Designs' ),
+			array( 'img' => bpd_up( '2024/01/lap-pool.jpg' ), 'alt' => 'Renovated lap pool by Big Easy Pool Designs' ),
+		),
+	);
+}
+
+/**
  * Real social profiles, pulled from the live site footer / schema sameAs.
  */
 function bpd_social_links() {

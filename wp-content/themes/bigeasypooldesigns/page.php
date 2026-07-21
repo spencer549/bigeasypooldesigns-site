@@ -76,6 +76,9 @@ while ( have_posts() ) :
 		get_template_part( 'parts/pool-type-body' );
 	} elseif ( array_key_exists( $bpd_slug, bpd_services_map() ) ) {
 		get_template_part( 'parts/service-body' );
+	} elseif ( $bpd_pslug && array_key_exists( $bpd_pslug, bpd_services_map() ) && array_key_exists( $bpd_slug, bpd_city_links() ) ) {
+		// Child of a service page named after a city = service x city matrix page.
+		get_template_part( 'parts/matrix-body' );
 	} elseif ( array_key_exists( $bpd_slug, bpd_city_links() ) ) {
 		get_template_part( 'parts/area-body' );
 	} elseif ( 'thank-you' === $bpd_slug ) {
