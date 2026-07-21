@@ -567,18 +567,18 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 /* ---- GHL embedded forms + lead popup (fleet pattern per bigeasypatios:
         fixed-height frames scroll inside their card, no resizer script;
         popup = compact dialog, overlay scrolls, embed js on first open) ---- */
-.a-heroform.a-heroembed{padding:0;border-top:0;overflow:hidden;}
+.a-heroform.a-heroembed{padding:0;border-top:0;overflow:hidden;border-radius:16px;}
 .bpd-ghl-frame{display:block;width:100%;border:0;background:#fff;}
 .bpd-ghl-frame--hero{height:620px;}
-.cf-form.cf-embed{background:none;border-top:0;padding:0;box-shadow:0 24px 56px rgba(0,0,0,.4);}
+.cf-form.cf-embed{background:none;border-top:0;padding:0;box-shadow:0 24px 56px rgba(0,0,0,.4);border-radius:16px;overflow:hidden;}
 .bpd-ghl-frame--contact{height:780px;}
 .bpd-modal-overlay{position:fixed;inset:0;z-index:99999;background:rgba(7,32,42,.74);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto;}
 .bpd-modal-overlay.is-open{display:flex;}
-.bpd-modal{position:relative;background:#fff;width:100%;max-width:480px;margin:auto;box-shadow:0 24px 60px rgba(0,0,0,.4);animation:bpd-modal-in .25s ease;}
+.bpd-modal{position:relative;background:#fff;width:100%;max-width:480px;margin:auto;box-shadow:0 24px 60px rgba(0,0,0,.4);animation:bpd-modal-in .25s ease;border-radius:16px;}
 @keyframes bpd-modal-in{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
 .bpd-modal-close{position:absolute;top:-16px;right:-16px;z-index:2;width:40px;height:40px;border-radius:50%;border:none;background:#fff;color:var(--petrol);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;transition:transform .15s;}
 .bpd-modal-close:hover{transform:scale(1.08);}
-.bpd-modal-iframe{width:100%;height:600px;border:0;display:block;background:#fff;}
+.bpd-modal-iframe{width:100%;height:600px;border:0;display:block;background:#fff;border-radius:16px;}
 @media (max-width:540px){
 	.bpd-modal-overlay{padding:16px 8px;}
 	.bpd-modal-close{top:8px;right:8px;background:rgba(255,255,255,.92);width:34px;height:34px;font-size:22px;}
