@@ -403,6 +403,25 @@ function bpd_register_meta() {
 add_action( 'init', 'bpd_register_meta' );
 
 /* -------------------------------------------------------------------------
+ * Category archives: thin duplicates of the blog index (2 categories over
+ * 7 posts), so noindex them and keep them out of the core sitemap.
+ * ---------------------------------------------------------------------- */
+function bpd_robots_category( $robots ) {
+	if ( is_category() ) {
+		$robots['noindex'] = true;
+		$robots['follow']  = true;
+	}
+	return $robots;
+}
+add_filter( 'wp_robots', 'bpd_robots_category' );
+
+function bpd_sitemap_drop_category( $taxonomies ) {
+	unset( $taxonomies['category'] );
+	return $taxonomies;
+}
+add_filter( 'wp_sitemaps_taxonomies', 'bpd_sitemap_drop_category' );
+
+/* -------------------------------------------------------------------------
  * SEO head output: schema (theme-owned, always) + meta/OG (yielded to an
  * SEO plugin if one is activated later).
  * ---------------------------------------------------------------------- */

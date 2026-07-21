@@ -143,6 +143,7 @@ $bpd_type_cards = array(
 				<li>Parish permitting handled by our team</li>
 				<li>One in-house crew from first sketch to final walkthrough</li>
 			</ul>
+			<a class="a-more" href="<?php echo esc_url( home_url( '/about/' ) ); ?>">Meet the team behind the work</a>
 		</div>
 	</div>
 </section>

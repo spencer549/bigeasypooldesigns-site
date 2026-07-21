@@ -125,7 +125,12 @@ $bpd_faqs = array(
 	</div>
 </section>
 
-<?php get_template_part( 'parts/method-steps' ); ?>
+<?php
+$GLOBALS['bpd_steps_city']   = $bpd_city;
+$GLOBALS['bpd_steps_parish'] = $bpd_parish;
+get_template_part( 'parts/method-steps' );
+unset( $GLOBALS['bpd_steps_city'], $GLOBALS['bpd_steps_parish'] );
+?>
 
 <section class="chip-band">
 	<div class="section-head">
@@ -145,6 +150,11 @@ $bpd_faqs = array(
 				<span class="arr" aria-hidden="true">&#8594;</span>
 			</a>
 		<?php endforeach; ?>
+		<a class="city-card" href="<?php echo esc_url( home_url( '/service-areas/' ) ); ?>">
+			<i class="fa-solid fa-map"></i>
+			<span>All Service Areas</span>
+			<span class="arr" aria-hidden="true">&#8594;</span>
+		</a>
 	</div>
 </section>
 
@@ -166,8 +176,14 @@ $bpd_faqs = array(
 	</div>
 </section>
 
-<?php get_template_part( 'parts/testimonials-strip' ); ?>
-<?php get_template_part( 'parts/cta-band' ); ?>
+<?php
+$bpd_perm = array( 0, 1, 2, 1, 2, 3, 2, 3, 4, 3, 4 );
+$bpd_cidx = (int) array_search( $bpd_slug, array_keys( $bpd_cities ), true );
+$GLOBALS['bpd_testi_offset'] = ( $bpd_perm[ $bpd_cidx % 11 ] + 3 ) % 6;
+get_template_part( 'parts/testimonials-strip' );
+unset( $GLOBALS['bpd_testi_offset'] );
+get_template_part( 'parts/cta-band' );
+?>
 
 <?php
 $bpd_faq_schema = array(

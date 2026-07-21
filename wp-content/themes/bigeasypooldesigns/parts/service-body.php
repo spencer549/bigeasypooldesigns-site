@@ -139,6 +139,11 @@ $bpd_faqs = array(
 				<span class="arr" aria-hidden="true">&#8594;</span>
 			</a>
 		<?php endforeach; ?>
+		<a class="city-card" href="<?php echo esc_url( home_url( '/service-areas/' ) ); ?>">
+			<i class="fa-solid fa-map"></i>
+			<span>All Service Areas</span>
+			<span class="arr" aria-hidden="true">&#8594;</span>
+		</a>
 	</div>
 </section>
 
@@ -160,7 +165,11 @@ $bpd_faqs = array(
 	</div>
 </section>
 
-<?php get_template_part( 'parts/testimonials-strip' ); ?>
+<?php
+$GLOBALS['bpd_testi_offset'] = ( 1 + 2 * (int) array_search( $bpd_slug, array_keys( bpd_services_map() ), true ) ) % 6;
+get_template_part( 'parts/testimonials-strip' );
+unset( $GLOBALS['bpd_testi_offset'] );
+?>
 <?php get_template_part( 'parts/cta-band' ); ?>
 
 <?php

@@ -4,7 +4,11 @@
  *
  * @package bigeasypooldesigns
  */
-$bpd_reviews = array_slice( bpd_reviews(), 0, 3 );
+/* Rotation-aware: pages set $GLOBALS['bpd_testi_offset'] so neighboring
+   pages show different review triples (rendered near-dup headroom). */
+$bpd_all_reviews = bpd_reviews();
+$bpd_testi_off   = isset( $GLOBALS['bpd_testi_offset'] ) ? abs( (int) $GLOBALS['bpd_testi_offset'] ) % count( $bpd_all_reviews ) : 0;
+$bpd_reviews     = array_slice( array_merge( $bpd_all_reviews, $bpd_all_reviews ), $bpd_testi_off, 3 );
 ?>
 <section class="section">
 	<div class="container">
