@@ -73,7 +73,7 @@
 			<a class="header-phone" href="tel:<?php echo esc_attr( BPD_TEL ); ?>">
 				<i class="fa-solid fa-phone"></i><span><?php echo esc_html( BPD_PHONE ); ?></span>
 			</a>
-			<a class="btn btn-primary header-quote" href="<?php echo esc_url( is_front_page() ? '#startform' : home_url( '/contact/#startform' ) ); ?>">Plan My Pool</a>
+			<a class="btn btn-primary header-quote" href="<?php echo esc_url( home_url( '/contact/#startform' ) ); ?>">Plan My Pool</a>
 			<button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
 				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
 			</button>
