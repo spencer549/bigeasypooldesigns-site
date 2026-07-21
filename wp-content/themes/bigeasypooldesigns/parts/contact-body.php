@@ -34,15 +34,9 @@ $bpd_pull_n = 'Braxton Morales';
 	<div class="cf-formside" id="startform">
 		<div class="cf-form cf-embed">
 			<iframe src="https://api.leadconnectorhq.com/widget/form/7QP4SrEbumE8UJtirkAs?notrack=true"
-				id="inline-7QP4SrEbumE8UJtirkAs"
-				data-layout="{'id':'INLINE'}"
-				data-trigger-type="alwaysShow" data-trigger-value=""
-				data-activation-type="alwaysActivated" data-activation-value=""
-				data-deactivation-type="neverDeactivate" data-deactivation-value=""
-				data-form-name="BPD Contact Form"
-				data-layout-iframe-id="inline-7QP4SrEbumE8UJtirkAs"
-				data-form-id="7QP4SrEbumE8UJtirkAs"
-				title="Contact form"></iframe>
+				class="bpd-ghl-frame bpd-ghl-frame--contact"
+				title="Contact form"
+				loading="eager"></iframe>
 		</div>
 	</div>
 </section>

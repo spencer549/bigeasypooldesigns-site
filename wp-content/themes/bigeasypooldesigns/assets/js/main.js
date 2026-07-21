@@ -28,38 +28,54 @@
 			heroVid.pause();
 		}
 
-		/* GHL lead popup: Plan My Pool links that point at the contact form
-		   open the popup instead (inner pages only; the contact page has the
-		   form on-page and same-page #startform anchors stay anchors). The
-		   iframe src is set on first open so GHL never loads for visitors
-		   who don't ask for it. */
-		var modal = document.getElementById('bpd-lead-modal');
-		if (modal) {
-			var frame = modal.querySelector('iframe');
-			var openModal = function () {
-				if (frame && !frame.getAttribute('src')) {
-					frame.setAttribute('src', frame.getAttribute('data-src'));
+		/* GHL lead popup (fleet pattern per bigeasypatios): Plan My Pool links
+		   that point at the contact form open the popup instead. The iframe
+		   src AND form_embed.js load on first open only; same-page #startform
+		   anchors (homepage, contact) stay anchors. */
+		var overlay = document.getElementById('bpd-lead-modal');
+		if (overlay) {
+			var frame = overlay.querySelector('iframe');
+			var frameLoaded = false;
+			/* When the GHL form redirects on submit to a same-origin page
+			   (e.g. /thank-you/), bubble it up to the full window. */
+			frame.addEventListener('load', function () {
+				try {
+					var loc = frame.contentWindow.location.href;
+					if (loc && loc.indexOf('about:blank') === -1 && loc.indexOf(window.location.origin) === 0) {
+						window.top.location.href = loc;
+					}
+				} catch (err) { /* still on the cross-origin GHL form */ }
+			});
+			var openModal = function (e) {
+				if (e) { e.preventDefault(); }
+				if (!frameLoaded) {
+					frame.src = frame.getAttribute('data-src');
+					var s = document.createElement('script');
+					s.src = 'https://link.msgsndr.com/js/form_embed.js';
+					document.body.appendChild(s);
+					frameLoaded = true;
 				}
-				modal.hidden = false;
+				overlay.classList.add('is-open');
+				overlay.setAttribute('aria-hidden', 'false');
 				document.body.style.overflow = 'hidden';
 			};
 			var closeModal = function () {
-				modal.hidden = true;
+				overlay.classList.remove('is-open');
+				overlay.setAttribute('aria-hidden', 'true');
 				document.body.style.overflow = '';
 			};
 			document.addEventListener('click', function (e) {
 				var link = e.target.closest ? e.target.closest('a[href*="/contact/#startform"]') : null;
 				if (link) {
-					e.preventDefault();
-					openModal();
-					return;
-				}
-				if (e.target.closest && e.target.closest('[data-bpd-modal-close]')) {
-					closeModal();
+					openModal(e);
 				}
 			});
+			overlay.addEventListener('click', function (e) {
+				if (e.target === overlay) { closeModal(); }
+			});
+			overlay.querySelector('.bpd-modal-close').addEventListener('click', closeModal);
 			document.addEventListener('keydown', function (e) {
-				if (e.key === 'Escape' && !modal.hidden) {
+				if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
 					closeModal();
 				}
 			});

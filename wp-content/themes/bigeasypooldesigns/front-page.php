@@ -43,15 +43,9 @@ $bpd_type_cards = array(
 		</div>
 		<div class="a-heroform a-heroembed" id="startform">
 			<iframe src="https://api.leadconnectorhq.com/widget/form/uGpgi2THSg7fiBZkIfDp?notrack=true"
-				id="inline-uGpgi2THSg7fiBZkIfDp"
-				data-layout="{'id':'INLINE'}"
-				data-trigger-type="alwaysShow" data-trigger-value=""
-				data-activation-type="alwaysActivated" data-activation-value=""
-				data-deactivation-type="neverDeactivate" data-deactivation-value=""
-				data-form-name="BPD Banner Form"
-				data-layout-iframe-id="inline-uGpgi2THSg7fiBZkIfDp"
-				data-form-id="uGpgi2THSg7fiBZkIfDp"
-				title="Free design consultation form"></iframe>
+				class="bpd-ghl-frame bpd-ghl-frame--hero"
+				title="Free design consultation form"
+				loading="eager"></iframe>
 		</div>
 	</div>
 	<div class="a-trust">
