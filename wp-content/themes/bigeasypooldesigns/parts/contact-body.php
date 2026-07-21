@@ -5,8 +5,9 @@
  * editorial headline; this part carries the copy + form split, the
  * what-happens-next steps, facts band, and a client pull quote.
  *
- * Form is the native bpd_lead admin-post handler, unchanged: no
- * third-party CRM confirmed for this client.
+ * Form is the client's GHL (LeadConnector) contact form, embedded and
+ * skinned Gulf Azure via the form's own custom CSS (2026-07-21). The old
+ * native bpd_lead handler stays in functions.php for rollback only.
  *
  * @package bigeasypooldesigns
  */
@@ -31,25 +32,17 @@ $bpd_pull_n = 'Braxton Morales';
 		<p class="ed-cred"><strong><a href="tel:<?php echo esc_attr( BPD_TEL ); ?>"><i class="fa-solid fa-phone"></i> <?php echo esc_html( BPD_PHONE ); ?></a></strong> · Mon to Fri, 8:00 am to 5:00 pm · New Orleans, LA</p>
 	</div>
 	<div class="cf-formside" id="startform">
-		<div class="cf-form">
-			<h3>Start Your Pool Design</h3>
-			<p>We'll follow up within one business day.</p>
-			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-				<input type="hidden" name="action" value="bpd_lead">
-				<input type="text" name="bpd_name" placeholder="Full Name" required>
-				<input type="tel" name="bpd_phone" placeholder="Phone Number" required>
-				<select name="bpd_pool_type">
-					<option value="">Pool Type Interested In</option>
-					<?php foreach ( bpd_services_map() as $bpd_label ) : ?>
-						<option value="<?php echo esc_attr( $bpd_label ); ?>"><?php echo esc_html( $bpd_label ); ?></option>
-					<?php endforeach; ?>
-					<?php foreach ( bpd_pool_types_map() as $bpd_label ) : ?>
-						<option value="<?php echo esc_attr( $bpd_label ); ?>"><?php echo esc_html( $bpd_label ); ?></option>
-					<?php endforeach; ?>
-				</select>
-				<input type="text" name="bpd_zip" placeholder="ZIP Code">
-				<button type="submit" class="btn btn-primary btn-block">Request My Free Consultation</button>
-			</form>
+		<div class="cf-form cf-embed">
+			<iframe src="https://api.leadconnectorhq.com/widget/form/7QP4SrEbumE8UJtirkAs?notrack=true"
+				id="inline-7QP4SrEbumE8UJtirkAs"
+				data-layout="{'id':'INLINE'}"
+				data-trigger-type="alwaysShow" data-trigger-value=""
+				data-activation-type="alwaysActivated" data-activation-value=""
+				data-deactivation-type="neverDeactivate" data-deactivation-value=""
+				data-form-name="BPD Contact Form"
+				data-layout-iframe-id="inline-7QP4SrEbumE8UJtirkAs"
+				data-form-id="7QP4SrEbumE8UJtirkAs"
+				title="Contact form"></iframe>
 		</div>
 	</div>
 </section>

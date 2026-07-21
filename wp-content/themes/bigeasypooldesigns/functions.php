@@ -210,6 +210,9 @@ function bpd_assets() {
 	wp_enqueue_style( 'bpd-fa', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css', array(), '6.5.1' );
 	wp_enqueue_style( 'bpd-main', get_theme_file_uri( 'assets/css/main.css' ), array( 'bpd-fonts', 'bpd-fa' ), $ver );
 	wp_enqueue_script( 'bpd-main', get_theme_file_uri( 'assets/js/main.js' ), array(), $ver, true );
+	/* GHL (LeadConnector) embed resizer: auto-heights the inline banner and
+	   contact form iframes. The popup iframe sizes via CSS instead. */
+	wp_enqueue_script( 'bpd-ghl-embed', 'https://link.msgsndr.com/js/form_embed.js', array(), null, true );
 }
 add_action( 'wp_enqueue_scripts', 'bpd_assets' );
 

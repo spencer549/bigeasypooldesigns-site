@@ -70,6 +70,21 @@
 	<a href="<?php echo esc_url( is_front_page() ? '#startform' : home_url( '/contact/#startform' ) ); ?>"><i class="fa-solid fa-check"></i> Plan My Pool</a>
 </div>
 
+<?php if ( ! is_page( 'contact' ) ) : ?>
+<div class="bpd-modal" id="bpd-lead-modal" hidden>
+	<div class="bpd-modal-overlay" data-bpd-modal-close></div>
+	<div class="bpd-modal-card" role="dialog" aria-modal="true" aria-label="Request your free consultation">
+		<button type="button" class="bpd-modal-close" data-bpd-modal-close aria-label="Close form">&times;</button>
+		<iframe data-src="https://api.leadconnectorhq.com/widget/form/2PVJfi5XsrY0TQPqOrWN?notrack=true"
+			id="inline-2PVJfi5XsrY0TQPqOrWN"
+			data-layout="{'id':'INLINE'}"
+			data-form-name="BPD Popup Form"
+			data-form-id="2PVJfi5XsrY0TQPqOrWN"
+			title="Free design consultation form"></iframe>
+	</div>
+</div>
+<?php endif; ?>
+
 <?php wp_footer(); ?>
 </body>
 </html>

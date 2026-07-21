@@ -41,16 +41,18 @@ $bpd_type_cards = array(
 				<a class="btn btn-ghost" href="tel:<?php echo esc_attr( BPD_TEL ); ?>"><i class="fa-solid fa-phone"></i> Call Us Now</a>
 			</div>
 		</div>
-		<form class="a-heroform" id="startform" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-			<input type="hidden" name="action" value="bpd_lead">
-			<h3>Get Your Free Design Consultation</h3>
-			<p class="a-formsub">Tell us about your project. We reply within 1 business day.</p>
-			<input type="text" name="bpd_name" placeholder="Full Name" aria-label="Full name" required>
-			<input type="tel" name="bpd_phone" placeholder="Phone Number" aria-label="Phone number" required>
-			<input type="text" name="bpd_zip" placeholder="ZIP Code" aria-label="ZIP code">
-			<button type="submit" class="btn btn-primary">Plan My Pool</button>
-			<p class="a-formfine">Free on-site consultation. No pressure, no obligation.</p>
-		</form>
+		<div class="a-heroform a-heroembed" id="startform">
+			<iframe src="https://api.leadconnectorhq.com/widget/form/uGpgi2THSg7fiBZkIfDp?notrack=true"
+				id="inline-uGpgi2THSg7fiBZkIfDp"
+				data-layout="{'id':'INLINE'}"
+				data-trigger-type="alwaysShow" data-trigger-value=""
+				data-activation-type="alwaysActivated" data-activation-value=""
+				data-deactivation-type="neverDeactivate" data-deactivation-value=""
+				data-form-name="BPD Banner Form"
+				data-layout-iframe-id="inline-uGpgi2THSg7fiBZkIfDp"
+				data-form-id="uGpgi2THSg7fiBZkIfDp"
+				title="Free design consultation form"></iframe>
+		</div>
 	</div>
 	<div class="a-trust">
 		<ul>
